@@ -19,8 +19,20 @@ interface CartDrawerProps {
   onClearCart: () => void;
 }
 
-const FREE_DELIVERY_THRESHOLD = 200000;
-const DELIVERY_FEE = 15000;
+const TIER1_MAX = 75000;
+const TIER1_FEE = 10000;
+const TIER2_MAX = 350000;
+const TIER2_FEE = 5000;
+
+function getDeliveryCost(subtotal: number, itemCount: number): number {
+  if (itemCount === 0 || subtotal > TIER2_MAX) {
+    return 0;
+  }
+  if (subtotal <= TIER1_MAX) {
+    return TIER1_FEE;
+  }
+  return TIER2_FEE;
+}
 
 export function CartDrawer({
   isOpen,
@@ -57,8 +69,7 @@ export function CartDrawer({
     (sum, item) => sum + item.product.price * item.quantity,
     0
   );
-  const deliveryCost =
-    items.length === 0 || subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
+  const deliveryCost = getDeliveryCost(subtotal, items.length);
   const total = subtotal + deliveryCost;
 
   const handleCheckout = async (e: FormEvent) => {
@@ -264,11 +275,15 @@ export function CartDrawer({
                     {deliveryCost === 0 ? 'Bepul' : formatUzs(deliveryCost)}
                   </span>
                 </div>
-                {subtotal < FREE_DELIVERY_THRESHOLD && (
+                {subtotal <= TIER1_MAX ? (
                   <p className="text-xs text-emerald-700 pt-1">
-                    {formatUzs(FREE_DELIVERY_THRESHOLD)} dan yuqori xaridlar uchun Parkent bo'ylab yetkazib berish bepul.
+                    {formatUzs(TIER1_MAX)} gacha yetkazish — {formatUzs(TIER1_FEE)}, {formatUzs(TIER2_MAX)} gacha — {formatUzs(TIER2_FEE)}, {formatUzs(TIER2_MAX)} dan yuqorisi bepul.
                   </p>
-                )}
+                ) : subtotal <= TIER2_MAX ? (
+                  <p className="text-xs text-emerald-700 pt-1">
+                    {formatUzs(TIER2_MAX)} gacha yetkazish — {formatUzs(TIER2_FEE)}. {formatUzs(TIER2_MAX)} dan yuqori xaridlar uchun yetkazib berish bepul.
+                  </p>
+                ) : null}
                 <div className="flex justify-between pt-2 border-t border-slate-200 font-semibold text-slate-900">
                   <span>Jami:</span>
                   <span className="font-mono tabular-nums">{formatUzs(total)}</span>

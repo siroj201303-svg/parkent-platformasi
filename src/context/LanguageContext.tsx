@@ -319,17 +319,90 @@ const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
 
 const CATEGORY_LABELS: Record<string, { uz: string; ru: string; en: string }> = {
   Barchasi: { uz: 'Barchasi', ru: 'Все', en: 'All' },
-  'Oziq-ovqat': { uz: 'Oziq-ovqat', ru: 'Продукты питания', en: 'Groceries & Food' },
-  "O'yinchoqlar": { uz: "O'yinchoqlar", ru: 'Игрушки', en: 'Toys' },
-  'Kiyim-kechak': { uz: 'Kiyim-kechak', ru: 'Одежда', en: 'Clothing' },
+  "Uy, bog' va avto": {
+    uz: "Uy, bog' va avto",
+    ru: 'Дом, сад и авто',
+    en: 'Home, Garden & Auto'
+  },
+  Mebel: { uz: 'Mebel', ru: 'Мебель', en: 'Furniture' },
+  'Turizm, baliq ovi va ovchilik': {
+    uz: 'Turizm, baliq ovi va ovchilik',
+    ru: 'Туризм, рыбалка и охота',
+    en: 'Tourism, Fishing & Hunting'
+  },
+  Elektronika: { uz: 'Elektronika', ru: 'Электроника', en: 'Electronics' },
   'Maishiy texnika': { uz: 'Maishiy texnika', ru: 'Бытовая техника', en: 'Home Appliances' },
+  Kiyim: { uz: 'Kiyim', ru: 'Одежда', en: 'Clothing' },
+  'Kiyim-kechak': { uz: 'Kiyim-kechak', ru: 'Одежда', en: 'Clothing' },
+  Poyabzallar: { uz: 'Poyabzallar', ru: 'Обувь', en: 'Footwear' },
+  Aksessuarlar: { uz: 'Aksessuarlar', ru: 'Аксессуары', en: 'Accessories' },
+  "Go'zallik va parvarish": {
+    uz: "Go'zallik va parvarish",
+    ru: 'Красота и уход',
+    en: 'Beauty & Care'
+  },
+  Salomatlik: { uz: 'Salomatlik', ru: 'Здоровье', en: 'Health' },
+  "Uy-ro'zg'or buyumlari": {
+    uz: "Uy-ro'zg'or buyumlari",
+    ru: 'Товары для дома',
+    en: 'Household Goods'
+  },
+  "Qurilish va ta'mirlash": {
+    uz: "Qurilish va ta'mirlash",
+    ru: 'Строительство и ремонт',
+    en: 'Construction & Repair'
+  },
+  Avtotovarlar: { uz: 'Avtotovarlar', ru: 'Автотовары', en: 'Auto Products' },
+  'Bolalar tovarlari': {
+    uz: 'Bolalar tovarlari',
+    ru: 'Детские товары',
+    en: 'Kids Goods'
+  },
+  "O'yinchoqlar": { uz: "O'yinchoqlar", ru: 'Игрушки', en: 'Toys' },
+  'Xobbi va ijod': { uz: 'Xobbi va ijod', ru: 'Хобби и творчество', en: 'Hobby & Crafts' },
+  'Sport va hordiq': {
+    uz: 'Sport va hordiq',
+    ru: 'Спорт и отдых',
+    en: 'Sports & Leisure'
+  },
+  'Oziq-ovqat mahsulotlari': {
+    uz: 'Oziq-ovqat mahsulotlari',
+    ru: 'Продукты питания',
+    en: 'Food & Groceries'
+  },
+  'Oziq-ovqat': { uz: 'Oziq-ovqat', ru: 'Продукты питания', en: 'Groceries & Food' },
+  'Maishiy kimyoviy moddalar': {
+    uz: 'Maishiy kimyoviy moddalar',
+    ru: 'Бытовая химия',
+    en: 'Household Chemicals'
+  },
+  'Kanselyariya tovarlari': {
+    uz: 'Kanselyariya tovarlari',
+    ru: 'Канцтовары',
+    en: 'Stationery'
+  },
+  'Hayvonlar uchun tovarlar': {
+    uz: 'Hayvonlar uchun tovarlar',
+    ru: 'Зоотовары',
+    en: 'Pet Supplies'
+  },
+  Kitoblar: { uz: 'Kitoblar', ru: 'Книги', en: 'Books' },
+  "Dacha, bog' va tomorqa": {
+    uz: "Dacha, bog' va tomorqa",
+    ru: 'Дача, сад и огород',
+    en: 'Dacha & Garden'
+  },
+  'Reabilitatsiya uchun subsidiyalangan mahsulotlar': {
+    uz: 'Reabilitatsiya uchun subsidiyalangan mahsulotlar',
+    ru: 'Субсидируемые товары для реабилитации',
+    en: 'Subsidized Rehabilitation Goods'
+  },
+  Hayvonlar: { uz: 'Hayvonlar', ru: 'Животные', en: 'Animals & Livestock' },
   'Asal va shirinliklar': { uz: 'Asal va shirinliklar', ru: 'Мёд и сладости', en: 'Honey & Sweets' },
   'Quruq mevalar': { uz: 'Quruq mevalar', ru: 'Сухофрукты', en: 'Dried Fruits' },
   'Meva va sabzavotlar': { uz: 'Meva va sabzavotlar', ru: 'Фрукты и овощи', en: 'Fruits & Vegetables' },
   'Choy va giyohlar': { uz: 'Choy va giyohlar', ru: 'Чай и травы', en: 'Tea & Herbs' },
   "Kulolchilik va sovg'alar": { uz: "Kulolchilik va sovg'alar", ru: 'Керамика и подарки', en: 'Ceramics & Gifts' },
-  Elektronika: { uz: 'Elektronika', ru: 'Электроника', en: 'Electronics' },
-  "Uy-ro'zg'or buyumlari": { uz: "Uy-ro'zg'or buyumlari", ru: 'Товары для дома', en: 'Home Goods' },
   'Dorixona va gigiyena': { uz: 'Dorixona va gigiyena', ru: 'Аптека и гигиена', en: 'Pharmacy & Care' },
   'Boshqa mahsulotlar': { uz: 'Boshqa mahsulotlar', ru: 'Другие товары', en: 'Other Products' }
 };

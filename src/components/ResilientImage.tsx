@@ -1,16 +1,33 @@
 import { useState } from 'react';
 import {
   Apple,
+  Baby,
+  BedDouble,
+  BookOpen,
+  Car,
   Cpu,
+  Dumbbell,
+  Flame,
+  Footprints,
   Gamepad2,
+  Hammer,
+  HeartHandshake,
   HeartPulse,
   Home,
   ImageOff,
   Leaf,
   Package,
+  Palette,
+  PawPrint,
+  PenTool,
   Shirt,
   ShoppingBasket,
-  Tv
+  Sparkles,
+  SprayCan,
+  Sprout,
+  Trees,
+  Tv,
+  Watch
 } from 'lucide-react';
 import { IllustrationKey } from '../data/parkentData';
 
@@ -105,6 +122,46 @@ export function ResilientImage({
       IconComp = Gamepad2;
     } else if (category === 'Maishiy texnika') {
       IconComp = Tv;
+    } else if (category === "Uy, bog' va avto") {
+      IconComp = Trees;
+    } else if (category === 'Mebel') {
+      IconComp = BedDouble;
+    } else if (category === 'Turizm, baliq ovi va ovchilik') {
+      IconComp = Flame;
+    } else if (category === 'Kiyim' || category === 'Kiyim-kechak') {
+      IconComp = Shirt;
+    } else if (category === 'Poyabzallar') {
+      IconComp = Footprints;
+    } else if (category === 'Aksessuarlar') {
+      IconComp = Watch;
+    } else if (category === "Go'zallik va parvarish") {
+      IconComp = Sparkles;
+    } else if (category === 'Salomatlik') {
+      IconComp = HeartPulse;
+    } else if (category === "Qurilish va ta'mirlash") {
+      IconComp = Hammer;
+    } else if (category === 'Avtotovarlar') {
+      IconComp = Car;
+    } else if (category === 'Bolalar tovarlari') {
+      IconComp = Baby;
+    } else if (category === 'Xobbi va ijod') {
+      IconComp = Palette;
+    } else if (category === 'Sport va hordiq') {
+      IconComp = Dumbbell;
+    } else if (category === 'Oziq-ovqat mahsulotlari') {
+      IconComp = Apple;
+    } else if (category === 'Maishiy kimyoviy moddalar') {
+      IconComp = SprayCan;
+    } else if (category === 'Kanselyariya tovarlari') {
+      IconComp = PenTool;
+    } else if (category === 'Hayvonlar uchun tovarlar' || category === 'Hayvonlar') {
+      IconComp = PawPrint;
+    } else if (category === 'Kitoblar') {
+      IconComp = BookOpen;
+    } else if (category === "Dacha, bog' va tomorqa") {
+      IconComp = Sprout;
+    } else if (category === 'Reabilitatsiya uchun subsidiyalangan mahsulotlar') {
+      IconComp = HeartHandshake;
     }
 
     return (

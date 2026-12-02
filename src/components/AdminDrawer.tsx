@@ -88,7 +88,7 @@ export function AdminDrawer({
 
   // Add Product Form State
   const [prodName, setProdName] = useState('');
-  const [prodCategory, setProdCategory] = useState<string>('Oziq-ovqat');
+  const [prodCategory, setProdCategory] = useState<string>('Oziq-ovqat mahsulotlari');
   const [customCategory, setCustomCategory] = useState('');
   const [prodPrice, setProdPrice] = useState('');
   const [prodUnit, setProdUnit] = useState('1 dona');
