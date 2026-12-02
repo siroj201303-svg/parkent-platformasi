@@ -1,8 +1,9 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { ChangeEvent, FormEvent, useEffect, useState } from 'react';
 import {
   Car,
   CheckCircle2,
   ClipboardList,
+  ImagePlus,
   Loader2,
   LogOut,
   Newspaper,
@@ -24,6 +25,7 @@ import {
   NewsArticle,
   TaxiUnit
 } from '../data/parkentData';
+import { compressImageFile } from '../utils/compressImage';
 import { formatUzs } from './StoreSection';
 
 interface AdminDrawerProps {
@@ -96,6 +98,7 @@ export function AdminDrawer({
   const [prodTag, setProdTag] = useState('');
   const [prodDesc, setProdDesc] = useState('');
   const [prodImage, setProdImage] = useState('');
+  const [prodImageBusy, setProdImageBusy] = useState(false);
   const [prodIcon, setProdIcon] = useState<IllustrationKey>('generic');
   const [submitting, setSubmitting] = useState(false);
 
@@ -106,6 +109,7 @@ export function AdminDrawer({
   const [newsSummary, setNewsSummary] = useState('');
   const [newsContent, setNewsContent] = useState('');
   const [newsImage, setNewsImage] = useState('');
+  const [newsImageBusy, setNewsImageBusy] = useState(false);
 
   // Add Taxi Form State
   const [driverName, setDriverName] = useState('');
@@ -132,6 +136,32 @@ export function AdminDrawer({
       setErrorMsg('Google orqali kirish bekor qilindi yoki xatolik yuz berdi.');
     } finally {
       setAuthBusy(false);
+    }
+  };
+
+  const handleImageFileSelect = async (
+    e: ChangeEvent<HTMLInputElement>,
+    target: 'product' | 'news'
+  ) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+
+    setErrorMsg(null);
+    if (target === 'product') setProdImageBusy(true);
+    else setNewsImageBusy(true);
+
+    try {
+      const compressed = await compressImageFile(file);
+      if (target === 'product') setProdImage(compressed);
+      else setNewsImage(compressed);
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error ? err.message : 'Rasmni yuklashda xatolik yuz berdi.'
+      );
+    } finally {
+      if (target === 'product') setProdImageBusy(false);
+      else setNewsImageBusy(false);
     }
   };
 
@@ -593,17 +623,54 @@ export function AdminDrawer({
                         />
                       </div>
 
-                      <div>
+                      <div className="sm:col-span-2">
                         <label className="block text-xs font-medium text-slate-700 mb-1">
-                          Rasm URL (ixtiyoriy)
+                          Mahsulot rasmini joylash (ixtiyoriy)
                         </label>
-                        <input
-                          type="url"
-                          value={prodImage}
-                          onChange={(e) => setProdImage(e.target.value)}
-                          placeholder="https://..."
-                          className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg"
-                        />
+                        {prodImage ? (
+                          <div className="flex items-center gap-3 p-2.5 bg-white border border-slate-200 rounded-lg">
+                            <img
+                              src={prodImage}
+                              alt="Tanlangan mahsulot rasmi"
+                              className="w-16 h-12 object-cover rounded-md border border-slate-200 shrink-0"
+                            />
+                            <div className="flex-1 min-w-0">
+                              <p className="text-xs font-medium text-emerald-700">
+                                Rasm yuklandi
+                              </p>
+                              <p className="text-[11px] text-slate-500">
+                                Hajmi: ~{Math.max(1, Math.round((prodImage.length * 3) / 4 / 1024))} KB
+                              </p>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => setProdImage('')}
+                              className="px-2.5 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 rounded-md"
+                            >
+                              O'chirish
+                            </button>
+                          </div>
+                        ) : (
+                          <label className="flex items-center justify-center gap-2 px-3 py-3 text-sm bg-white border border-dashed border-slate-300 hover:border-emerald-600 hover:bg-emerald-50/40 rounded-lg cursor-pointer transition-colors text-slate-700">
+                            {prodImageBusy ? (
+                              <Loader2 className="w-4 h-4 animate-spin text-emerald-700" />
+                            ) : (
+                              <ImagePlus className="w-4 h-4 text-emerald-700" />
+                            )}
+                            <span className="text-xs font-medium">
+                              {prodImageBusy
+                                ? 'Rasm tayyorlanmoqda...'
+                                : 'Qurilmadan rasm tanlash (JPG, PNG)'}
+                            </span>
+                            <input
+                              type="file"
+                              accept="image/*"
+                              disabled={prodImageBusy}
+                              onChange={(e) => void handleImageFileSelect(e, 'product')}
+                              className="sr-only"
+                            />
+                          </label>
+                        )}
                       </div>
 
                       <div>
@@ -779,15 +846,52 @@ export function AdminDrawer({
 
                       <div className="sm:col-span-2">
                         <label className="block text-xs font-medium text-slate-700 mb-1">
-                          Rasm URL (ixtiyoriy)
+                          Yangilik rasmini joylash (ixtiyoriy)
                         </label>
-                        <input
-                          type="url"
-                          value={newsImage}
-                          onChange={(e) => setNewsImage(e.target.value)}
-                          placeholder="https://..."
-                          className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg"
-                        />
+                        {newsImage ? (
+                          <div className="flex items-center gap-3 p-2.5 bg-white border border-slate-200 rounded-lg">
+                            <img
+                              src={newsImage}
+                              alt="Tanlangan yangilik rasmi"
+                              className="w-16 h-12 object-cover rounded-md border border-slate-200 shrink-0"
+                            />
+                            <div className="flex-1 min-w-0">
+                              <p className="text-xs font-medium text-emerald-700">
+                                Rasm yuklandi
+                              </p>
+                              <p className="text-[11px] text-slate-500">
+                                Hajmi: ~{Math.max(1, Math.round((newsImage.length * 3) / 4 / 1024))} KB
+                              </p>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => setNewsImage('')}
+                              className="px-2.5 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 rounded-md"
+                            >
+                              O'chirish
+                            </button>
+                          </div>
+                        ) : (
+                          <label className="flex items-center justify-center gap-2 px-3 py-3 text-sm bg-white border border-dashed border-slate-300 hover:border-emerald-600 hover:bg-emerald-50/40 rounded-lg cursor-pointer transition-colors text-slate-700">
+                            {newsImageBusy ? (
+                              <Loader2 className="w-4 h-4 animate-spin text-emerald-700" />
+                            ) : (
+                              <ImagePlus className="w-4 h-4 text-emerald-700" />
+                            )}
+                            <span className="text-xs font-medium">
+                              {newsImageBusy
+                                ? 'Rasm tayyorlanmoqda...'
+                                : 'Qurilmadan rasm tanlash (JPG, PNG)'}
+                            </span>
+                            <input
+                              type="file"
+                              accept="image/*"
+                              disabled={newsImageBusy}
+                              onChange={(e) => void handleImageFileSelect(e, 'news')}
+                              className="sr-only"
+                            />
+                          </label>
+                        )}
                       </div>
 
                       <div className="sm:col-span-2">

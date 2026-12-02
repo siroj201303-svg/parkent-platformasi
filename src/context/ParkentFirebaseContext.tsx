@@ -491,7 +491,9 @@ export function ParkentFirebaseProvider({ children }: { children: ReactNode }) {
       updatedAt: serverTimestamp()
     };
     if (input.tag?.trim()) payload.tag = input.tag.trim().slice(0, 40);
-    if (input.image?.trim()) payload.image = input.image.trim().slice(0, 500);
+    if (input.image?.trim() && input.image.trim().length <= 350000) {
+      payload.image = input.image.trim();
+    }
     if (input.imageAlt?.trim()) payload.imageAlt = input.imageAlt.trim().slice(0, 160);
     if (input.illustrationKey) payload.illustrationKey = input.illustrationKey;
 
@@ -517,7 +519,9 @@ export function ParkentFirebaseProvider({ children }: { children: ReactNode }) {
     if (updates.description !== undefined) payload.description = updates.description.trim().slice(0, 1000);
     if (updates.inStock !== undefined) payload.inStock = Boolean(updates.inStock);
     if (updates.tag !== undefined && updates.tag.trim()) payload.tag = updates.tag.trim().slice(0, 40);
-    if (updates.image !== undefined && updates.image.trim()) payload.image = updates.image.trim().slice(0, 500);
+    if (updates.image !== undefined && updates.image.trim() && updates.image.trim().length <= 350000) {
+      payload.image = updates.image.trim();
+    }
     if (updates.illustrationKey !== undefined) payload.illustrationKey = updates.illustrationKey;
 
     try {
@@ -563,7 +567,9 @@ export function ParkentFirebaseProvider({ children }: { children: ReactNode }) {
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp()
     };
-    if (input.image?.trim()) payload.image = input.image.trim().slice(0, 500);
+    if (input.image?.trim() && input.image.trim().length <= 350000) {
+      payload.image = input.image.trim();
+    }
     if (input.imageAlt?.trim()) payload.imageAlt = input.imageAlt.trim().slice(0, 160);
 
     try {

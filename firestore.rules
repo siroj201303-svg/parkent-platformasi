@@ -62,7 +62,11 @@ service cloud.firestore {
         && data.seller is string && data.seller.size() >= 2 && data.seller.size() <= 100
         && (!('tag' in data) || (data.tag is string && data.tag.size() <= 40))
         && data.description is string && data.description.size() >= 4 && data.description.size() <= 1000
-        && (!('image' in data) || (data.image is string && data.image.size() <= 500))
+        && (!('image' in data) || (
+          data.image is string &&
+          data.image.size() <= 350000 &&
+          data.image.matches('^(https://|/|data:image/(jpeg|jpg|png|webp);base64,).*')
+        ))
         && (!('imageAlt' in data) || (data.imageAlt is string && data.imageAlt.size() <= 160))
         && (!('illustrationKey' in data) || (
           data.illustrationKey is string &&
@@ -97,7 +101,11 @@ service cloud.firestore {
         && data.summary is string && data.summary.size() >= 10 && data.summary.size() <= 500
         && data.content is list && data.content.size() >= 1 && data.content.size() <= 20
         && data.content[0] is string && data.content[0].size() <= 2000
-        && (!('image' in data) || (data.image is string && data.image.size() <= 500))
+        && (!('image' in data) || (
+          data.image is string &&
+          data.image.size() <= 350000 &&
+          data.image.matches('^(https://|/|data:image/(jpeg|jpg|png|webp);base64,).*')
+        ))
         && (!('imageAlt' in data) || (data.imageAlt is string && data.imageAlt.size() <= 160))
         && isValidId(data.createdBy)
         && data.createdAt is timestamp

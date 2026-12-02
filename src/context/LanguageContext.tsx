@@ -5,6 +5,7 @@ export type AppLanguage = 'uz' | 'ru' | 'en';
 interface TranslationBundle {
   brand: string;
   nav: {
+    directions: string;
     news: string;
     store: string;
     taxis: string;
@@ -14,6 +15,22 @@ interface TranslationBundle {
     admin: string;
     manage: string;
     cart: string;
+  };
+  a11y: {
+    largeFont: string;
+    normalFont: string;
+    voiceRead: string;
+    voiceStop: string;
+    voiceMic: string;
+    voiceListening: string;
+    voiceHint: string;
+  };
+  hub: {
+    kicker: string;
+    title: string;
+    subtitle: string;
+    openBtn: string;
+    backAll: string;
   };
   hero: {
     kicker: string;
@@ -84,24 +101,41 @@ const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
   uz: {
     brand: 'Parkent',
     nav: {
+      directions: "Yo'nalishlar",
       news: 'Yangiliklar',
-      store: 'Veb-do\'kon',
+      store: "Veb-do'kon",
       taxis: 'Taksilar',
       map: 'Xarita',
       hotels: 'Mehmonxonalar',
-      shops: 'Do\'konlar',
+      shops: "Do'konlar",
       admin: 'Admin panel',
       manage: 'Boshqaruv',
       cart: 'Savat'
     },
+    a11y: {
+      largeFont: 'Katta shrift (A+)',
+      normalFont: 'Oddiy shrift',
+      voiceRead: 'Ovozli yordamchi',
+      voiceStop: "Ovozni to'xtatish",
+      voiceMic: 'Ovoz bilan ochish',
+      voiceListening: 'Tinglanmoqda...',
+      voiceHint: 'Xush kelibsiz! Parkent platformasida kerakli bo‘limni katta tugmalar orqali tanlang: Turizm, Xizmatlar, Transport, Aholi uchun, Ovqatlanish, Ta’lim, Tadbirlar yoki E’lonlar va savdo.'
+    },
+    hub: {
+      kicker: "8 ta asosiy yo'nalish · Har bir yosh uchun qulay",
+      title: "Sizga qaysi xizmat kerak?",
+      subtitle: "Kerakli bo'limni bosing — barcha ma'lumotlar, buyurtma va xarita bir zumda ochiladi.",
+      openBtn: 'Ochish',
+      backAll: "Barcha 8 yo'nalishga qaytish"
+    },
     hero: {
       kicker: 'Parkent tumani · Toshkent viloyati',
-      title: 'Parkentning barcha xizmatlari bir platformada',
+      title: 'Parkentning barcha xizmatlari bitta qulay oynada',
       subtitle:
-        'Tuman yangiliklarini o\'qing, alohida veb-do\'kon oynasida oziq-ovqat, o\'yinchoqlar, kiyim-kechak va maishiy texnikalarni buyurtma qiling, yaqin taksilar va xaritadan foydalaning.',
-      openStoreBtn: 'Veb-do\'kon oynasini ochish',
-      openMapBtn: 'Xaritani ochish',
-      photoCaption: 'Chotqol tog\' etaklari · Parkent vodiysi'
+        "7 yoshdan 70 yoshgacha hamma uchun sodda va tushunarli: turizm, xizmatlar, transport, aholi murojaatlari, ovqatlanish, ta'lim, tadbirlar va savdo.",
+      openStoreBtn: "Veb-do'konni ochish",
+      openMapBtn: 'Xarita va taksilar',
+      photoCaption: "Chotqol tog' etaklari · Parkent vodiysi"
     },
     quickCards: {
       taxisTitle: 'Yaqin taksilar',
@@ -162,6 +196,7 @@ const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
   ru: {
     brand: 'Parkent',
     nav: {
+      directions: 'Направления',
       news: 'Новости',
       store: 'Веб-магазин',
       taxis: 'Такси',
@@ -172,13 +207,29 @@ const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
       manage: 'Управление',
       cart: 'Корзина'
     },
+    a11y: {
+      largeFont: 'Крупный шрифт (A+)',
+      normalFont: 'Обычный шрифт',
+      voiceRead: 'Голосовой помощник',
+      voiceStop: 'Остановить голос',
+      voiceMic: 'Открыть голосом',
+      voiceListening: 'Слушаю...',
+      voiceHint: 'Добро пожаловать на платформу Паркента! Выберите нужный раздел: Туризм, Услуги, Транспорт, Для жителей, Питание, Образование, Мероприятия или Объявления и торговля.'
+    },
+    hub: {
+      kicker: '8 основных направлений · Просто и понятно для всех',
+      title: 'Какой сервис вам нужен?',
+      subtitle: 'Нажмите на нужную кнопку — маршруты, цены, бронирование и карта откроются сразу.',
+      openBtn: 'Открыть',
+      backAll: 'Ко всем 8 направлениям'
+    },
     hero: {
       kicker: 'Паркентский район · Ташкентская область',
-      title: 'Все сервисы Паркента на одной платформе',
+      title: 'Все сервисы Паркента в одном удобном окне',
       subtitle:
-        'Читайте местные новости, заказывайте продукты, игрушки, одежду и бытовую технику в отдельном окне магазина, вызывайте ближайшее такси и смотрите живую карту.',
+        'Понятно и удобно для каждого от 7 до 70 лет: туризм, услуги, транспорт, ЖКХ и обращения, питание, образование, события и торговля.',
       openStoreBtn: 'Открыть веб-магазин',
-      openMapBtn: 'Открыть карту',
+      openMapBtn: 'Карта и такси',
       photoCaption: 'Предгорья Чаткала · Долина Паркента'
     },
     quickCards: {
@@ -240,6 +291,7 @@ const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
   en: {
     brand: 'Parkent',
     nav: {
+      directions: 'Services Hub',
       news: 'News',
       store: 'Web Store',
       taxis: 'Taxis',
@@ -250,13 +302,29 @@ const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
       manage: 'Manage',
       cart: 'Cart'
     },
+    a11y: {
+      largeFont: 'Large Text (A+)',
+      normalFont: 'Standard Text',
+      voiceRead: 'Voice Guide',
+      voiceStop: 'Stop Voice',
+      voiceMic: 'Voice Command',
+      voiceListening: 'Listening...',
+      voiceHint: 'Welcome to the Parkent platform. Tap any of the 8 large service buttons: Tourism, Services, Transport, Residents, Dining, Education, Events, or Classifieds and Trade.'
+    },
+    hub: {
+      kicker: '8 Core Services · Clear for ages 7 to 70',
+      title: 'What do you need today?',
+      subtitle: 'Tap any direction below for instant schedules, bookings, local listings, and live maps.',
+      openBtn: 'Open',
+      backAll: 'Back to all 8 directions'
+    },
     hero: {
       kicker: 'Parkent District · Tashkent Region',
-      title: 'All Parkent services on one platform',
+      title: 'Every Parkent service in one clear portal',
       subtitle:
-        'Read local district news, shop groceries, toys, clothing, and home appliances in a dedicated store window, book nearby taxis, and explore the live map.',
-      openStoreBtn: 'Open Web Store Window',
-      openMapBtn: 'Open Map',
+        'Simple and effortless for everyone from age 7 to 70: tourism, local services, transport, resident appeals, dining, education, events, and marketplace.',
+      openStoreBtn: 'Open Web Store',
+      openMapBtn: 'Map & Taxis',
       photoCaption: 'Chatkal Foothills · Parkent Valley'
     },
     quickCards: {

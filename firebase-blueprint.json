@@ -46,8 +46,8 @@
         },
         "image": {
           "type": "string",
-          "maxLength": 500,
-          "description": "Mahsulot rasmi URL manzili"
+          "maxLength": 350000,
+          "description": "Mahsulot rasmi (yuklangan rasm yoki URL)"
         },
         "imageAlt": {
           "type": "string",
@@ -122,7 +122,7 @@
         },
         "image": {
           "type": "string",
-          "maxLength": 500
+          "maxLength": 350000
         },
         "imageAlt": {
           "type": "string",
