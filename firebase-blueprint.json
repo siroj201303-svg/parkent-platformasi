@@ -1,0 +1,372 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Mahsulot katalogidagi tovar (Parkent veb-do'kon)",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Mahsulot nomi"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Mahsulot toifasi"
+        },
+        "price": {
+          "type": "number",
+          "description": "Narxi (so'm)"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "O'lchov birligi (masalan: 1 kg, 1 dona)"
+        },
+        "seller": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Sotuvchi yoki ishlab chiqaruvchi nomi"
+        },
+        "tag": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Ixtiyoriy qisqa belgi"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 1000,
+          "description": "Mahsulot tavsifi"
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Mahsulot rasmi URL manzili"
+        },
+        "imageAlt": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Rasm muqobil matni"
+        },
+        "illustrationKey": {
+          "type": "string",
+          "enum": ["tea", "walnut", "apricot", "grape", "grocery", "clothing", "electronics", "home", "pharmacy", "generic"],
+          "description": "Standart SVG bezak kaliti"
+        },
+        "inStock": {
+          "type": "boolean",
+          "description": "Sotuvda mavjudligi"
+        },
+        "createdBy": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Qo'shgan admin UID"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Yaratilgan vaqt"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Yangilangan vaqt"
+        }
+      },
+      "required": ["name", "category", "price", "unit", "seller", "description", "inStock", "createdBy", "createdAt", "updatedAt"]
+    },
+    "NewsArticle": {
+      "title": "NewsArticle",
+      "description": "Parkent News maqolasi",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 200
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Jamiyat", "Qishloq xo'jaligi", "Turizm", "Iqtisodiyot"]
+        },
+        "date": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40
+        },
+        "readTime": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 30
+        },
+        "author": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 500
+        },
+        "content": {
+          "type": "array",
+          "description": "Maqola xatboshilari (maksimal 20 ta)"
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "imageAlt": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdBy": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["title", "category", "date", "readTime", "author", "summary", "content", "createdBy", "createdAt", "updatedAt"]
+    },
+    "TaxiUnit": {
+      "title": "TaxiUnit",
+      "description": "Parkent hududidagi taksi birligi",
+      "type": "object",
+      "properties": {
+        "driverName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "carModel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "plateNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20
+        },
+        "tariff": {
+          "type": "string",
+          "enum": ["Ekonom", "Komfort", "Tog' yo'li 4x4"]
+        },
+        "baseFare": {
+          "type": "number"
+        },
+        "perKmRate": {
+          "type": "number"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "isAvailable": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["driverName", "carModel", "plateNumber", "tariff", "baseFare", "perKmRate", "lat", "lng", "rating", "isAvailable", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Veb-do'kon buyurtmasi",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "pattern": "^PK-[0-9]{4,8}$",
+          "maxLength": 20
+        },
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 9,
+          "maxLength": 25
+        },
+        "address": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 240
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["cash", "card"]
+        },
+        "items": {
+          "type": "array",
+          "description": "Buyurtma mahsulotlari (maksimal 50 ta)"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "deliveryCost": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "preparing", "delivering", "completed", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["orderNumber", "userId", "customerName", "phone", "address", "paymentMethod", "items", "subtotal", "deliveryCost", "total", "status", "createdAt", "updatedAt"]
+    },
+    "TaxiBooking": {
+      "title": "TaxiBooking",
+      "description": "Taksi chaqirish buyurtmasi",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "passengerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "taxiId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "carModel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "plateNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20
+        },
+        "destinationName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "estimatedFare": {
+          "type": "number"
+        },
+        "etaMins": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["requested", "en_route", "completed", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "passengerName", "taxiId", "carModel", "plateNumber", "destinationName", "estimatedFare", "etaMins", "status", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Admin huquqiga ega foydalanuvchi",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "grantedBy": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "grantedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Parkent veb-do'kon mahsulotlari"
+    },
+    "/news/{newsId}": {
+      "schema": { "$ref": "#/entities/NewsArticle" },
+      "description": "Parkent News yangiliklari"
+    },
+    "/taxis/{taxiId}": {
+      "schema": { "$ref": "#/entities/TaxiUnit" },
+      "description": "Parkent taksi haydovchilari"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Foydalanuvchi buyurtmalari"
+    },
+    "/taxiBookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/TaxiBooking" },
+      "description": "Taksi chaqirish yozuvlari"
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin huquqlari ro'yxati"
+    }
+  }
+}

@@ -1,0 +1,355 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Pillar 4.1: Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Health check document for connection verification
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // --- Core Security Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isSuperAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'siroj201303@gmail.com';
+    }
+
+    function isAdmin() {
+      return isSuperAdmin() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // --- Validation Blueprints ---
+    function isValidProduct(data) {
+      return data.keys().hasAll([
+          'name', 'category', 'price', 'unit', 'seller',
+          'description', 'inStock', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'name', 'category', 'price', 'unit', 'seller', 'tag',
+          'description', 'image', 'imageAlt', 'illustrationKey',
+          'inStock', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 120
+        && data.category is string && data.category.size() >= 2 && data.category.size() <= 60
+        && data.price is number && data.price >= 0 && data.price <= 1000000000
+        && data.unit is string && data.unit.size() >= 1 && data.unit.size() <= 60
+        && data.seller is string && data.seller.size() >= 2 && data.seller.size() <= 100
+        && (!('tag' in data) || (data.tag is string && data.tag.size() <= 40))
+        && data.description is string && data.description.size() >= 4 && data.description.size() <= 1000
+        && (!('image' in data) || (data.image is string && data.image.size() <= 500))
+        && (!('imageAlt' in data) || (data.imageAlt is string && data.imageAlt.size() <= 160))
+        && (!('illustrationKey' in data) || (
+          data.illustrationKey is string &&
+          data.illustrationKey in [
+            'tea', 'walnut', 'apricot', 'grape', 'grocery',
+            'clothing', 'electronics', 'home', 'pharmacy', 'generic'
+          ]
+        ))
+        && data.inStock is bool
+        && isValidId(data.createdBy)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidNewsArticle(data) {
+      return data.keys().hasAll([
+          'title', 'category', 'date', 'readTime', 'author',
+          'summary', 'content', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'category', 'date', 'readTime', 'author',
+          'summary', 'content', 'image', 'imageAlt',
+          'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 4 && data.title.size() <= 200
+        && data.category is string && data.category in [
+          'Jamiyat', 'Qishloq xo\'jaligi', 'Turizm', 'Iqtisodiyot'
+        ]
+        && data.date is string && data.date.size() >= 3 && data.date.size() <= 40
+        && data.readTime is string && data.readTime.size() >= 2 && data.readTime.size() <= 30
+        && data.author is string && data.author.size() >= 2 && data.author.size() <= 80
+        && data.summary is string && data.summary.size() >= 10 && data.summary.size() <= 500
+        && data.content is list && data.content.size() >= 1 && data.content.size() <= 20
+        && data.content[0] is string && data.content[0].size() <= 2000
+        && (!('image' in data) || (data.image is string && data.image.size() <= 500))
+        && (!('imageAlt' in data) || (data.imageAlt is string && data.imageAlt.size() <= 160))
+        && isValidId(data.createdBy)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTaxiUnit(data) {
+      return data.keys().hasAll([
+          'driverName', 'carModel', 'plateNumber', 'tariff',
+          'baseFare', 'perKmRate', 'lat', 'lng', 'rating',
+          'isAvailable', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'driverName', 'carModel', 'plateNumber', 'tariff',
+          'baseFare', 'perKmRate', 'lat', 'lng', 'rating',
+          'isAvailable', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.driverName is string && data.driverName.size() >= 2 && data.driverName.size() <= 80
+        && data.carModel is string && data.carModel.size() >= 2 && data.carModel.size() <= 80
+        && data.plateNumber is string && data.plateNumber.size() >= 4 && data.plateNumber.size() <= 20
+        && data.tariff is string && data.tariff in ['Ekonom', 'Komfort', 'Tog\' yo\'li 4x4']
+        && data.baseFare is number && data.baseFare >= 0 && data.baseFare <= 500000
+        && data.perKmRate is number && data.perKmRate >= 0 && data.perKmRate <= 100000
+        && data.lat is number && data.lat >= 39.0 && data.lat <= 43.0
+        && data.lng is number && data.lng >= 67.0 && data.lng <= 72.0
+        && data.rating is number && data.rating >= 1 && data.rating <= 5
+        && data.isAvailable is bool
+        && isValidId(data.createdBy)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+          'orderNumber', 'userId', 'customerName', 'phone', 'address',
+          'paymentMethod', 'items', 'subtotal', 'deliveryCost', 'total',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'orderNumber', 'userId', 'customerName', 'phone', 'address',
+          'paymentMethod', 'items', 'subtotal', 'deliveryCost', 'total',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && data.orderNumber is string && data.orderNumber.size() <= 20
+        && data.orderNumber.matches('^PK-[0-9]{4,8}$')
+        && isValidId(data.userId)
+        && data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 100
+        && data.phone is string && data.phone.size() >= 9 && data.phone.size() <= 25
+        && data.address is string && data.address.size() >= 4 && data.address.size() <= 240
+        && data.paymentMethod is string && data.paymentMethod in ['cash', 'card']
+        && data.items is list && data.items.size() >= 1 && data.items.size() <= 50
+        && data.items[0] is map
+        && data.subtotal is number && data.subtotal >= 0 && data.subtotal <= 1000000000
+        && data.deliveryCost is number && data.deliveryCost >= 0 && data.deliveryCost <= 1000000
+        && data.total is number && data.total >= 0 && data.total <= 1001000000
+        && data.status is string && data.status in ['new', 'preparing', 'delivering', 'completed', 'cancelled']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTaxiBooking(data) {
+      return data.keys().hasAll([
+          'userId', 'passengerName', 'taxiId', 'carModel', 'plateNumber',
+          'destinationName', 'estimatedFare', 'etaMins', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'passengerName', 'taxiId', 'carModel', 'plateNumber',
+          'destinationName', 'estimatedFare', 'etaMins', 'status', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.userId)
+        && data.passengerName is string && data.passengerName.size() >= 2 && data.passengerName.size() <= 100
+        && isValidId(data.taxiId)
+        && data.carModel is string && data.carModel.size() >= 2 && data.carModel.size() <= 80
+        && data.plateNumber is string && data.plateNumber.size() >= 4 && data.plateNumber.size() <= 20
+        && data.destinationName is string && data.destinationName.size() >= 2 && data.destinationName.size() <= 200
+        && data.estimatedFare is number && data.estimatedFare >= 0 && data.estimatedFare <= 5000000
+        && data.etaMins is number && data.etaMins >= 1 && data.etaMins <= 180
+        && data.status is string && data.status in ['requested', 'en_route', 'completed', 'cancelled']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'grantedBy', 'createdAt'])
+        && data.keys().hasOnly(['email', 'grantedBy', 'createdAt'])
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 120
+        && isValidId(data.grantedBy)
+        && data.createdAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // 1. Products (Public catalog, Admin write)
+    match /products/{productId} {
+      allow get: if isValidId(productId);
+      allow list: if true;
+      allow create: if isVerifiedUser()
+        && isValidId(productId)
+        && isValidProduct(incoming())
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isVerifiedUser()
+        && isValidId(productId)
+        && isValidProduct(incoming())
+        && incoming().createdBy == existing().createdBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'category', 'price', 'unit', 'seller', 'tag',
+          'description', 'image', 'imageAlt', 'illustrationKey',
+          'inStock', 'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(productId) && isAdmin();
+    }
+
+    // 2. News Articles (Public editorial feed, Admin write)
+    match /news/{newsId} {
+      allow get: if isValidId(newsId);
+      allow list: if true;
+      allow create: if isVerifiedUser()
+        && isValidId(newsId)
+        && isValidNewsArticle(incoming())
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isVerifiedUser()
+        && isValidId(newsId)
+        && isValidNewsArticle(incoming())
+        && incoming().createdBy == existing().createdBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'category', 'date', 'readTime', 'author',
+          'summary', 'content', 'image', 'imageAlt', 'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(newsId) && isAdmin();
+    }
+
+    // 3. Taxis (Public dispatch visibility without PII, Admin write)
+    match /taxis/{taxiId} {
+      allow get: if isValidId(taxiId);
+      allow list: if true;
+      allow create: if isVerifiedUser()
+        && isValidId(taxiId)
+        && isValidTaxiUnit(incoming())
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isVerifiedUser()
+        && isValidId(taxiId)
+        && isValidTaxiUnit(incoming())
+        && incoming().createdBy == existing().createdBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'driverName', 'carModel', 'plateNumber', 'tariff',
+          'baseFare', 'perKmRate', 'lat', 'lng', 'rating',
+          'isAvailable', 'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(taxiId) && isAdmin();
+    }
+
+    // 4. Store Orders (PII protected: Owner or Admin only)
+    match /orders/{orderId} {
+      allow get: if isVerifiedUser()
+        && isValidId(orderId)
+        && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSuperAdmin()
+        || (isVerifiedUser() && existing().userId == request.auth.uid);
+      allow create: if isVerifiedUser()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().userId == request.auth.uid
+        && incoming().status == 'new'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().orderNumber == existing().orderNumber
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          ) || (
+            existing().userId == request.auth.uid &&
+            existing().status == 'new' &&
+            incoming().status == 'cancelled' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+      allow delete: if isVerifiedUser() && isValidId(orderId) && isAdmin();
+    }
+
+    // 5. Taxi Bookings (PII protected: Owner or Admin only)
+    match /taxiBookings/{bookingId} {
+      allow get: if isVerifiedUser()
+        && isValidId(bookingId)
+        && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSuperAdmin()
+        || (isVerifiedUser() && existing().userId == request.auth.uid);
+      allow create: if isVerifiedUser()
+        && isValidId(bookingId)
+        && isValidTaxiBooking(incoming())
+        && incoming().userId == request.auth.uid
+        && incoming().status == 'requested'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(bookingId)
+        && isValidTaxiBooking(incoming())
+        && incoming().userId == existing().userId
+        && incoming().taxiId == existing().taxiId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          ) || (
+            existing().userId == request.auth.uid &&
+            existing().status in ['requested', 'en_route'] &&
+            incoming().status == 'cancelled' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+      allow delete: if isVerifiedUser() && isValidId(bookingId) && isAdmin();
+    }
+
+    // 6. Admins (Bootstrapped super-admin controls additional admins)
+    match /admins/{adminUid} {
+      allow get: if isVerifiedUser()
+        && isValidId(adminUid)
+        && (request.auth.uid == adminUid || isSuperAdmin());
+      allow list: if isSuperAdmin();
+      allow create: if isSuperAdmin()
+        && isValidId(adminUid)
+        && isValidAdminUser(incoming())
+        && incoming().grantedBy == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isSuperAdmin() && isValidId(adminUid);
+    }
+  }
+}

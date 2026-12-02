@@ -1,0 +1,6 @@
+{
+  "name": "Parkent Platformasi",
+  "description": "Parkent tumani uchun yagona raqamli platforma: mahalliy yangiliklar, veb-do'kon, yaqin masofadagi taksilar, mehmonxonalar, do'konlar va interaktiv xarita.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
