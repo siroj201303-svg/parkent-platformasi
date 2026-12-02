@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ais-pre-vtzzzznphdymfghnecrz3d-540545670117.asia-southeast1.run.app/sitemap.xml
+Sitemap: https://parkent-platformasi.vercel.app/sitemap.xml
