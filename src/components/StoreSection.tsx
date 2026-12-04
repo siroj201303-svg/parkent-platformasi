@@ -200,8 +200,8 @@ export function StoreSection({
       id="veb-dokon"
       className={
         isWindow
-          ? 'py-8 lg:py-12 bg-slate-50 min-h-[calc(100vh-4rem)]'
-          : 'py-16 lg:py-20 border-t border-slate-200 bg-slate-50'
+          ? 'py-8 lg:py-12 bg-[#FFF5EE] min-h-[calc(100vh-4rem)]'
+          : 'py-16 lg:py-20 border-t border-orange-200/70 bg-[#FFF5EE]'
       }
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -425,7 +425,7 @@ export function DirectionWorkspace({
   const Icon = getDirectionIcon(activeDir.id);
 
   return (
-    <section className="py-8 lg:py-12 bg-[#F6FAF6] border-b border-emerald-200">
+    <section className="py-8 lg:py-12 bg-[#FFF5EE] border-b border-orange-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Top Action Strip: Big Back Button + Voice Readout */}
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -465,7 +465,7 @@ export function DirectionWorkspace({
                 className={`flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl border-2 text-center transition-colors ${
                   active
                     ? 'bg-emerald-700 text-white border-emerald-800 shadow-sm'
-                    : 'bg-white text-slate-800 border-emerald-100 hover:border-emerald-600'
+                    : 'bg-white text-slate-800 border-orange-100 hover:border-emerald-600'
                 }`}
               >
                 <DirIcon className={`w-5 h-5 ${active ? 'text-amber-300' : 'text-emerald-700'}`} />
@@ -478,9 +478,9 @@ export function DirectionWorkspace({
         </div>
 
         {/* Active Direction Hero Banner */}
-        <div className="bg-emerald-800 text-white rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 border border-emerald-900 shadow-sm">
+        <div className="bg-gradient-to-r from-[#D84B00] via-[#E65500] to-[#C84300] text-white rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 border border-[#B83B00] shadow-sm">
           <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-amber-300 text-sm font-bold">
+            <div className="inline-flex items-center gap-2 text-amber-200 text-sm font-bold">
               <Icon className="w-5 h-5" />
               <span>
                 {activeDir.num} · {activeDir.title[lang]}
@@ -489,7 +489,7 @@ export function DirectionWorkspace({
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
               {activeDir.title[lang]}
             </h2>
-            <p className="text-emerald-50 text-base sm:text-lg leading-relaxed">
+            <p className="text-orange-50 text-base sm:text-lg leading-relaxed">
               {activeDir.shortDesc[lang]}
             </p>
           </div>
@@ -497,7 +497,7 @@ export function DirectionWorkspace({
             {activeDir.highlights[lang].map((hl) => (
               <span
                 key={hl}
-                className="px-3.5 py-2 bg-emerald-900/70 border border-emerald-600 rounded-lg text-sm font-medium text-emerald-50"
+                className="px-3.5 py-2 bg-black/20 border border-white/25 rounded-lg text-sm font-medium text-white"
               >
                 {hl}
               </span>
@@ -525,7 +525,7 @@ export function DirectionWorkspace({
                   className={`px-4 py-2.5 rounded-xl font-semibold text-sm border transition-colors ${
                     tourFilter === key
                       ? 'bg-emerald-700 text-white border-emerald-700'
-                      : 'bg-white text-slate-800 border-emerald-200 hover:border-emerald-600'
+                      : 'bg-white text-slate-800 border-orange-200 hover:border-emerald-600'
                   }`}
                 >
                   {label}
@@ -538,7 +538,7 @@ export function DirectionWorkspace({
                 (item) => (
                   <div
                     key={item.id}
-                    className="bg-white border-2 border-emerald-100 rounded-2xl p-6 flex flex-col justify-between gap-5 shadow-sm"
+                    className="bg-white border-2 border-orange-100 rounded-2xl p-6 flex flex-col justify-between gap-5 shadow-sm"
                   >
                     <div className="space-y-2.5">
                       <div className="flex items-center justify-between gap-3 text-sm font-semibold text-emerald-700">
@@ -585,7 +585,7 @@ export function DirectionWorkspace({
             <form
               id="tourism-booking-form"
               onSubmit={handleTourSubmit}
-              className="bg-white border-2 border-emerald-200 rounded-2xl p-6 sm:p-8 space-y-5"
+              className="bg-white border-2 border-orange-200 rounded-2xl p-6 sm:p-8 space-y-5"
             >
               <h3 className="text-xl font-bold text-slate-900">{c.bookingTitle}</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -666,7 +666,7 @@ export function DirectionWorkspace({
               </div>
 
               {tourBookings.length > 0 && (
-                <div className="pt-4 border-t border-emerald-100 space-y-2">
+                <div className="pt-4 border-t border-orange-100 space-y-2">
                   <p className="font-semibold text-emerald-800 flex items-center gap-2">
                     <CheckCircle2 className="w-5 h-5" />
                     {c.bookingSaved}
@@ -674,7 +674,7 @@ export function DirectionWorkspace({
                   {tourBookings.map((b) => (
                     <div
                       key={b.id}
-                      className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-sm text-emerald-950 flex flex-wrap justify-between gap-2"
+                      className="p-3 bg-emerald-50 border border-orange-200 rounded-xl text-sm text-emerald-950 flex flex-wrap justify-between gap-2"
                     >
                       <span className="font-semibold">
                         {b.id} · {b.place}
@@ -700,7 +700,7 @@ export function DirectionWorkspace({
                 className={`px-4 py-2.5 rounded-xl font-semibold text-sm border ${
                   serviceFilter === 'all'
                     ? 'bg-emerald-700 text-white border-emerald-700'
-                    : 'bg-white text-slate-800 border-emerald-200'
+                    : 'bg-white text-slate-800 border-orange-200'
                 }`}
               >
                 {c.allFilter}
@@ -713,7 +713,7 @@ export function DirectionWorkspace({
                   className={`px-4 py-2.5 rounded-xl font-semibold text-sm border ${
                     serviceFilter === cat
                       ? 'bg-emerald-700 text-white border-emerald-700'
-                      : 'bg-white text-slate-800 border-emerald-200'
+                      : 'bg-white text-slate-800 border-orange-200'
                   }`}
                 >
                   {cat}
@@ -727,7 +727,7 @@ export function DirectionWorkspace({
               ).map((srv) => (
                 <div
                   key={srv.id}
-                  className="bg-white border-2 border-emerald-100 rounded-2xl p-6 flex flex-col justify-between gap-4 shadow-sm"
+                  className="bg-white border-2 border-orange-100 rounded-2xl p-6 flex flex-col justify-between gap-4 shadow-sm"
                 >
                   <div className="space-y-2">
                     <p className="text-xs font-bold uppercase tracking-wide text-emerald-700">
@@ -789,13 +789,13 @@ export function DirectionWorkspace({
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               {/* Bus Schedule */}
-              <div className="lg:col-span-7 bg-white border-2 border-emerald-100 rounded-2xl p-6 space-y-4">
+              <div className="lg:col-span-7 bg-white border-2 border-orange-100 rounded-2xl p-6 space-y-4">
                 <h3 className="text-xl font-bold text-slate-900">{c.busTitle}</h3>
                 <div className="space-y-3">
                   {BUS_ROUTES.map((bus) => (
                     <div
                       key={bus.id}
-                      className="p-4 rounded-xl bg-[#F6FAF6] border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      className="p-4 rounded-xl bg-[#FFF5EE] border border-orange-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                     >
                       <div>
                         <p className="font-bold text-slate-900">{bus.route}</p>
@@ -812,7 +812,7 @@ export function DirectionWorkspace({
               </div>
 
               {/* Distance & Time Estimator */}
-              <div className="lg:col-span-5 bg-white border-2 border-emerald-200 rounded-2xl p-6 space-y-5">
+              <div className="lg:col-span-5 bg-white border-2 border-orange-200 rounded-2xl p-6 space-y-5">
                 <h3 className="text-xl font-bold text-slate-900">{c.distanceTitle}</h3>
                 <div className="space-y-4">
                   <div>
@@ -865,13 +865,13 @@ export function DirectionWorkspace({
           <div className="space-y-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Utilities & Emergency */}
-              <div className="bg-white border-2 border-emerald-100 rounded-2xl p-6 space-y-4">
+              <div className="bg-white border-2 border-orange-100 rounded-2xl p-6 space-y-4">
                 <h3 className="text-xl font-bold text-slate-900">{c.utilitiesTitle}</h3>
                 <div className="space-y-3">
                   {RESIDENT_INFO.utilities.map((u) => (
                     <div
                       key={u.name}
-                      className="p-4 rounded-xl bg-[#F6FAF6] border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                      className="p-4 rounded-xl bg-[#FFF5EE] border border-orange-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                     >
                       <div>
                         <p className="font-bold text-slate-900">{u.name}</p>
@@ -891,13 +891,13 @@ export function DirectionWorkspace({
 
               {/* Mahallas & Official Gov Portals */}
               <div className="space-y-6">
-                <div className="bg-white border-2 border-emerald-100 rounded-2xl p-6 space-y-3">
+                <div className="bg-white border-2 border-orange-100 rounded-2xl p-6 space-y-3">
                   <h3 className="text-xl font-bold text-slate-900">{c.mahallasTitle}</h3>
                   <div className="grid grid-cols-2 gap-2.5">
                     {RESIDENT_INFO.mahallas.map((m) => (
                       <div
                         key={m}
-                        className="px-3.5 py-2.5 rounded-xl bg-[#F6FAF6] border border-emerald-200 text-sm font-semibold text-emerald-950"
+                        className="px-3.5 py-2.5 rounded-xl bg-[#FFF5EE] border border-orange-200 text-sm font-semibold text-emerald-950"
                       >
                         {m}
                       </div>
@@ -905,7 +905,7 @@ export function DirectionWorkspace({
                   </div>
                 </div>
 
-                <div className="bg-white border-2 border-emerald-100 rounded-2xl p-6 space-y-3">
+                <div className="bg-white border-2 border-orange-100 rounded-2xl p-6 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <h3 className="text-xl font-bold text-slate-900">{c.govLinksTitle}</h3>
                     <button
@@ -938,7 +938,7 @@ export function DirectionWorkspace({
             {/* Appeal / Suggestion Form */}
             <form
               onSubmit={handleAppealSubmit}
-              className="bg-white border-2 border-emerald-200 rounded-2xl p-6 sm:p-8 space-y-5"
+              className="bg-white border-2 border-orange-200 rounded-2xl p-6 sm:p-8 space-y-5"
             >
               <h3 className="text-xl font-bold text-slate-900">{c.appealTitle}</h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1005,11 +1005,11 @@ export function DirectionWorkspace({
               </button>
 
               {submittedAppeals.length > 0 && (
-                <div className="pt-4 border-t border-emerald-100 space-y-2">
+                <div className="pt-4 border-t border-orange-100 space-y-2">
                   {submittedAppeals.map((a) => (
                     <div
                       key={a.code}
-                      className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-sm text-emerald-950"
+                      className="p-3.5 bg-emerald-50 border border-orange-200 rounded-xl text-sm text-emerald-950"
                     >
                       <span className="font-bold">
                         {c.appealSent}: {a.code} ({a.mahalla})
@@ -1030,7 +1030,7 @@ export function DirectionWorkspace({
               {DINING_PLACES.map((place) => (
                 <div
                   key={place.id}
-                  className="bg-white border-2 border-emerald-100 rounded-2xl p-6 flex flex-col justify-between gap-5 shadow-sm"
+                  className="bg-white border-2 border-orange-100 rounded-2xl p-6 flex flex-col justify-between gap-5 shadow-sm"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
@@ -1087,7 +1087,7 @@ export function DirectionWorkspace({
             <form
               id="dining-table-form"
               onSubmit={handleTableSubmit}
-              className="bg-white border-2 border-emerald-200 rounded-2xl p-6 sm:p-8 space-y-5"
+              className="bg-white border-2 border-orange-200 rounded-2xl p-6 sm:p-8 space-y-5"
             >
               <h3 className="text-xl font-bold text-slate-900">{c.tableBookTitle}</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -1146,7 +1146,7 @@ export function DirectionWorkspace({
                   {tableReservations.map((r) => (
                     <div
                       key={r.id}
-                      className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-sm text-emerald-950 font-semibold"
+                      className="p-3 bg-emerald-50 border border-orange-200 rounded-xl text-sm text-emerald-950 font-semibold"
                     >
                       {r.id} · {r.place} · {r.time} · {r.guests} kishi
                     </div>
@@ -1167,7 +1167,7 @@ export function DirectionWorkspace({
                 className={`px-4 py-2.5 rounded-xl font-semibold text-sm border ${
                   eduFilter === 'all'
                     ? 'bg-emerald-700 text-white border-emerald-700'
-                    : 'bg-white text-slate-800 border-emerald-200'
+                    : 'bg-white text-slate-800 border-orange-200'
                 }`}
               >
                 {c.allFilter}
@@ -1180,7 +1180,7 @@ export function DirectionWorkspace({
                   className={`px-4 py-2.5 rounded-xl font-semibold text-sm border ${
                     eduFilter === cat
                       ? 'bg-emerald-700 text-white border-emerald-700'
-                      : 'bg-white text-slate-800 border-emerald-200'
+                      : 'bg-white text-slate-800 border-orange-200'
                   }`}
                 >
                   {cat}
@@ -1196,7 +1196,7 @@ export function DirectionWorkspace({
                 return (
                   <div
                     key={edu.id}
-                    className="bg-white border-2 border-emerald-100 rounded-2xl p-6 flex flex-col justify-between gap-4 shadow-sm"
+                    className="bg-white border-2 border-orange-100 rounded-2xl p-6 flex flex-col justify-between gap-4 shadow-sm"
                   >
                     <div className="space-y-2">
                       <p className="text-xs font-bold uppercase text-emerald-700">
@@ -1241,7 +1241,7 @@ export function DirectionWorkspace({
                 className={`px-4 py-2.5 rounded-xl font-semibold text-sm border ${
                   eventFilter === 'all'
                     ? 'bg-emerald-700 text-white border-emerald-700'
-                    : 'bg-white text-slate-800 border-emerald-200'
+                    : 'bg-white text-slate-800 border-orange-200'
                 }`}
               >
                 {c.allFilter}
@@ -1254,7 +1254,7 @@ export function DirectionWorkspace({
                   className={`px-4 py-2.5 rounded-xl font-semibold text-sm border ${
                     eventFilter === cat
                       ? 'bg-emerald-700 text-white border-emerald-700'
-                      : 'bg-white text-slate-800 border-emerald-200'
+                      : 'bg-white text-slate-800 border-orange-200'
                   }`}
                 >
                   {cat}
@@ -1270,7 +1270,7 @@ export function DirectionWorkspace({
                 return (
                   <div
                     key={evt.id}
-                    className="bg-white border-2 border-emerald-100 rounded-2xl p-6 flex flex-col justify-between gap-4 shadow-sm"
+                    className="bg-white border-2 border-orange-100 rounded-2xl p-6 flex flex-col justify-between gap-4 shadow-sm"
                   >
                     <div className="space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
@@ -1313,7 +1313,7 @@ export function DirectionWorkspace({
         {/* 8. E'LONLAR VA SAVDO */}
         {directionId === 'classifieds' && (
           <div className="space-y-8">
-            <div className="flex flex-wrap items-center justify-between gap-4 bg-white border-2 border-emerald-200 rounded-2xl p-5">
+            <div className="flex flex-wrap items-center justify-between gap-4 bg-white border-2 border-orange-200 rounded-2xl p-5">
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
@@ -1321,7 +1321,7 @@ export function DirectionWorkspace({
                   className={`px-4 py-2.5 rounded-xl font-semibold text-sm border ${
                     classifiedFilter === 'all'
                       ? 'bg-emerald-700 text-white border-emerald-700'
-                      : 'bg-white text-slate-800 border-emerald-200'
+                      : 'bg-white text-slate-800 border-orange-200'
                   }`}
                 >
                   {c.allFilter}
@@ -1334,7 +1334,7 @@ export function DirectionWorkspace({
                     className={`px-4 py-2.5 rounded-xl font-semibold text-sm border ${
                       classifiedFilter === k
                         ? 'bg-emerald-700 text-white border-emerald-700'
-                        : 'bg-white text-slate-800 border-emerald-200'
+                        : 'bg-white text-slate-800 border-orange-200'
                     }`}
                   >
                     {k}
@@ -1357,7 +1357,7 @@ export function DirectionWorkspace({
                 .map((item) => (
                   <div
                     key={item.id}
-                    className="bg-white border-2 border-emerald-100 rounded-2xl p-6 flex flex-col justify-between gap-4 shadow-sm"
+                    className="bg-white border-2 border-orange-100 rounded-2xl p-6 flex flex-col justify-between gap-4 shadow-sm"
                   >
                     <div className="space-y-2">
                       <div className="flex items-center justify-between gap-2 text-xs font-bold">
@@ -1389,7 +1389,7 @@ export function DirectionWorkspace({
             {/* Post Free Listing Form */}
             <form
               onSubmit={handleAdSubmit}
-              className="bg-white border-2 border-emerald-200 rounded-2xl p-6 sm:p-8 space-y-5"
+              className="bg-white border-2 border-orange-200 rounded-2xl p-6 sm:p-8 space-y-5"
             >
               <h3 className="text-xl font-bold text-slate-900">{c.postAdTitle}</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">

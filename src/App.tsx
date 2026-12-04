@@ -294,7 +294,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6FAF6] text-slate-900">
+    <div className="min-h-screen flex flex-col bg-[#FFF5EE] text-slate-900">
       {/* Required Demo Key Quota Defense Banner */}
       {quotaExceeded && (
         <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
@@ -314,14 +314,14 @@ export default function App() {
       )}
 
       {/* Clean 3-Zone Top Bar: Language + Brand | 5 Single-line Nav Links | Cart Button */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-2 border-emerald-700/15">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-2 border-[#FF6A00]/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6 lg:gap-8">
           {/* Zone 1: Language Switcher (UZB / RUS / ENG) + Wordmark */}
           <div className="flex items-center gap-3 shrink-0">
             <div
               role="group"
               aria-label="Tilni tanlash"
-              className="inline-flex items-center p-0.5 bg-emerald-50 border border-emerald-200 rounded-lg"
+              className="inline-flex items-center p-0.5 bg-orange-50 border border-orange-200 rounded-lg"
             >
               {LANG_OPTIONS.map((opt) => {
                 const active = lang === opt.code;
@@ -332,8 +332,8 @@ export default function App() {
                     onClick={() => setLang(opt.code)}
                     className={`px-2.5 py-1 text-xs font-bold rounded-md transition-colors whitespace-nowrap shrink-0 ${
                       active
-                        ? 'bg-emerald-700 text-white'
-                        : 'text-emerald-900 hover:bg-emerald-100'
+                        ? 'bg-[#D84B00] text-white'
+                        : 'text-orange-950 hover:bg-orange-100'
                     }`}
                   >
                     {opt.label}
@@ -348,7 +348,7 @@ export default function App() {
                 setActiveView('home');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="font-display text-xl font-bold tracking-tight text-emerald-900 whitespace-nowrap shrink-0"
+              className="font-display text-xl font-bold tracking-tight text-[#C84300] whitespace-nowrap shrink-0"
             >
               {t.brand}
             </button>
@@ -362,8 +362,8 @@ export default function App() {
             <button
               type="button"
               onClick={() => jumpToSection('yonalishlar')}
-              className={`hover:text-emerald-700 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 ${
-                activeView === 'direction' ? 'text-emerald-700 underline' : ''
+              className={`hover:text-[#D84B00] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 ${
+                activeView === 'direction' ? 'text-[#D84B00] underline' : ''
               }`}
             >
               {t.nav.directions}
@@ -371,8 +371,8 @@ export default function App() {
             <button
               type="button"
               onClick={openStoreWindow}
-              className={`hover:text-emerald-700 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 ${
-                activeView === 'store' ? 'text-emerald-700 underline' : ''
+              className={`hover:text-[#D84B00] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 ${
+                activeView === 'store' ? 'text-[#D84B00] underline' : ''
               }`}
             >
               {t.nav.store}
@@ -380,21 +380,21 @@ export default function App() {
             <button
               type="button"
               onClick={() => jumpToMapTab('taxis')}
-              className="hover:text-emerald-700 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-[#D84B00] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               {t.nav.taxis}
             </button>
             <button
               type="button"
               onClick={() => jumpToMapTab('explore')}
-              className="hover:text-emerald-700 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-[#D84B00] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               {t.nav.map}
             </button>
             <button
               type="button"
               onClick={() => openAdmin('products')}
-              className="hover:text-emerald-700 text-slate-800 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-[#D84B00] text-slate-800 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               {isAdmin ? t.nav.admin : t.nav.manage}
             </button>
@@ -405,9 +405,9 @@ export default function App() {
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold bg-[#D84B00] hover:bg-[#B83B00] text-white rounded-xl transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
             >
-              <ShoppingBag className="w-4 h-4 text-amber-300" />
+              <ShoppingBag className="w-4 h-4 text-amber-200" />
               <span className="tabular-nums">
                 {t.nav.cart} ({totalCartCount})
               </span>
@@ -417,7 +417,7 @@ export default function App() {
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Menyuni ochish"
-              className="md:hidden p-2 rounded-lg text-emerald-900 hover:bg-emerald-50"
+              className="md:hidden p-2 rounded-lg text-orange-950 hover:bg-orange-50"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -426,46 +426,46 @@ export default function App() {
 
         {/* Simple Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-emerald-100 bg-white px-4 py-3 flex flex-col gap-1.5">
+          <div className="md:hidden border-t border-orange-100 bg-white px-4 py-3 flex flex-col gap-1.5">
             <button
               type="button"
               onClick={() => jumpToSection('yonalishlar')}
-              className="w-full text-left px-4 py-3 text-base font-bold text-emerald-900 hover:bg-emerald-50 rounded-xl"
+              className="w-full text-left px-4 py-3 text-base font-bold text-[#C84300] hover:bg-orange-50 rounded-xl"
             >
               {t.nav.directions}
             </button>
             <button
               type="button"
               onClick={openStoreWindow}
-              className="w-full text-left px-4 py-3 text-base font-bold text-emerald-800 hover:bg-emerald-50 rounded-xl"
+              className="w-full text-left px-4 py-3 text-base font-bold text-[#D84B00] hover:bg-orange-50 rounded-xl"
             >
               {t.nav.store}
             </button>
             <button
               type="button"
               onClick={() => jumpToMapTab('taxis')}
-              className="w-full text-left px-4 py-3 text-base font-semibold text-slate-800 hover:bg-emerald-50 rounded-xl"
+              className="w-full text-left px-4 py-3 text-base font-semibold text-slate-800 hover:bg-orange-50 rounded-xl"
             >
               {t.nav.taxis}
             </button>
             <button
               type="button"
               onClick={() => jumpToMapTab('explore')}
-              className="w-full text-left px-4 py-3 text-base font-semibold text-slate-800 hover:bg-emerald-50 rounded-xl"
+              className="w-full text-left px-4 py-3 text-base font-semibold text-slate-800 hover:bg-orange-50 rounded-xl"
             >
               {t.nav.map}
             </button>
             <button
               type="button"
               onClick={() => jumpToSection('yangiliklar')}
-              className="w-full text-left px-4 py-3 text-base font-semibold text-slate-800 hover:bg-emerald-50 rounded-xl"
+              className="w-full text-left px-4 py-3 text-base font-semibold text-slate-800 hover:bg-orange-50 rounded-xl"
             >
               {t.nav.news}
             </button>
             <button
               type="button"
               onClick={() => openAdmin('products')}
-              className="w-full text-left px-4 py-3 text-base font-bold text-slate-900 hover:bg-emerald-50 rounded-xl"
+              className="w-full text-left px-4 py-3 text-base font-bold text-slate-900 hover:bg-orange-50 rounded-xl"
             >
               {isAdmin ? t.nav.admin : t.nav.manage}
             </button>
@@ -502,11 +502,11 @@ export default function App() {
         </main>
       ) : (
         <main id="top" className="flex-1">
-          {/* Natural Green + Crisp White + Warm Gold Hero with Accessibility Bar */}
-          <section className="py-8 lg:py-12 bg-gradient-to-b from-emerald-800 via-emerald-800 to-[#F6FAF6]">
+          {/* Alibaba-inspired Warm Orange Hero Backdrop transitioning cleanly to Ivory */}
+          <section className="py-8 lg:py-12 bg-gradient-to-b from-[#FF6A00] from-0% via-[#FF8533] via-35% to-[#FFF5EE] to-60%">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
               {/* Accessibility & Voice Helper Toolbar (Large Font + Voice Reader + Voice Command) */}
-              <div className="bg-white/95 border-2 border-emerald-700/20 rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+              <div className="bg-white/95 border-2 border-orange-200 rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <button
                     type="button"
@@ -514,8 +514,8 @@ export default function App() {
                     aria-pressed={largeFont}
                     className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold border-2 transition-colors ${
                       largeFont
-                        ? 'bg-emerald-700 text-white border-emerald-800'
-                        : 'bg-white text-emerald-900 border-emerald-200 hover:border-emerald-700'
+                        ? 'bg-[#D84B00] text-white border-[#B83B00]'
+                        : 'bg-white text-orange-950 border-orange-200 hover:border-[#FF6A00]'
                     }`}
                   >
                     <Type className="w-4 h-4" />
@@ -544,8 +544,8 @@ export default function App() {
                     onClick={handleVoiceCommand}
                     className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold border-2 transition-colors ${
                       isListening
-                        ? 'bg-emerald-700 text-white border-emerald-900'
-                        : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border-emerald-200'
+                        ? 'bg-[#D84B00] text-white border-[#B83B00]'
+                        : 'bg-orange-50 hover:bg-orange-100 text-orange-950 border-orange-200'
                     }`}
                   >
                     <Mic className="w-4 h-4" />
@@ -554,16 +554,16 @@ export default function App() {
                 </div>
 
                 {voiceFeedback && (
-                  <p className="text-sm font-semibold text-emerald-900 px-2">
+                  <p className="text-sm font-semibold text-orange-950 px-2">
                     {voiceFeedback}
                   </p>
                 )}
               </div>
 
               {/* Hero Content */}
-              <div className="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-emerald-200 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border-2 border-orange-200 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-6 space-y-5">
-                  <p className="text-sm font-bold text-emerald-700">
+                  <p className="text-sm font-bold text-[#C84300]">
                     {t.hero.kicker}
                   </p>
                   <h1 className="text-[clamp(2rem,3.6vw,3.1rem)] font-bold tracking-tight text-slate-900 leading-[1.12] text-balance">
@@ -576,9 +576,9 @@ export default function App() {
                     <button
                       type="button"
                       onClick={openStoreWindow}
-                      className="inline-flex items-center gap-2.5 px-6 py-4 bg-emerald-700 hover:bg-emerald-800 text-white text-base font-bold rounded-xl transition-colors whitespace-nowrap shrink-0 shadow-sm"
+                      className="inline-flex items-center gap-2.5 px-6 py-4 bg-[#D84B00] hover:bg-[#B83B00] text-white text-base font-bold rounded-xl transition-colors whitespace-nowrap shrink-0 shadow-sm"
                     >
-                      <ShoppingBag className="w-5 h-5 text-amber-300" />
+                      <ShoppingBag className="w-5 h-5 text-amber-200" />
                       {t.hero.openStoreBtn}
                     </button>
                     <button
@@ -593,7 +593,7 @@ export default function App() {
                 </div>
 
                 <div className="lg:col-span-6">
-                  <div className="relative h-64 sm:h-80 lg:h-[340px] rounded-2xl overflow-hidden border-2 border-emerald-100 bg-emerald-100">
+                  <div className="relative h-64 sm:h-80 lg:h-[340px] rounded-2xl overflow-hidden border-2 border-orange-100 bg-orange-100">
                     <ResilientImage
                       src="/src/assets/images/hero_parkent_valley_1796207734957.jpg"
                       alt="Parkent vodiysi, uzumzorlar va Chotqol tog' tizmasi manzarasi"
@@ -613,7 +613,7 @@ export default function App() {
               <div id="yonalishlar" className="space-y-5 pt-2">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                   <div>
-                    <p className="text-sm font-bold text-emerald-800">{t.hub.kicker}</p>
+                    <p className="text-sm font-bold text-[#C84300]">{t.hub.kicker}</p>
                     <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
                       {t.hub.title}
                     </h2>
@@ -629,18 +629,18 @@ export default function App() {
                         key={dir.id}
                         type="button"
                         onClick={() => openDirection(dir.id)}
-                        className="text-left p-5 sm:p-6 bg-white border-2 border-emerald-200 hover:border-emerald-700 hover:shadow-md rounded-2xl transition-all flex flex-col justify-between gap-4 group min-h-[190px]"
+                        className="text-left p-5 sm:p-6 bg-white border-2 border-orange-200 hover:border-[#FF6A00] hover:shadow-md rounded-2xl transition-all flex flex-col justify-between gap-4 group min-h-[190px]"
                       >
                         <div className="space-y-3">
                           <div className="flex items-center justify-between gap-3">
-                            <div className="w-12 h-12 rounded-xl bg-emerald-700 text-amber-300 flex items-center justify-center shrink-0">
+                            <div className="w-12 h-12 rounded-xl bg-[#D84B00] text-amber-200 flex items-center justify-center shrink-0">
                               <DirIcon className="w-6 h-6" />
                             </div>
-                            <span className="text-sm font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-lg">
+                            <span className="text-sm font-bold text-[#C84300] bg-orange-50 px-3 py-1 rounded-lg">
                               {dir.num}
                             </span>
                           </div>
-                          <h3 className="text-xl font-bold text-slate-900 group-hover:text-emerald-800">
+                          <h3 className="text-xl font-bold text-slate-900 group-hover:text-[#C84300]">
                             {dir.title[lang]}
                           </h3>
                           <p className="text-sm text-slate-600 leading-relaxed">
@@ -648,7 +648,7 @@ export default function App() {
                           </p>
                         </div>
 
-                        <div className="pt-3 border-t border-emerald-100 flex items-center justify-between text-sm font-bold text-emerald-800">
+                        <div className="pt-3 border-t border-orange-100 flex items-center justify-between text-sm font-bold text-[#C84300]">
                           <span>{t.hub.openBtn}</span>
                           <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amber-400 text-slate-950 group-hover:bg-amber-300 transition-colors">
                             <ArrowRight className="w-4 h-4" />
@@ -682,50 +682,50 @@ export default function App() {
         </main>
       )}
 
-      {/* Natural Green & White Footer */}
-      <footer className="bg-emerald-900 text-white py-10 border-t border-emerald-800">
+      {/* Alibaba-inspired Dark Charcoal & Orange Footer */}
+      <footer className="bg-[#1E1B18] text-white py-10 border-t border-orange-950/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
-            <p className="font-display text-lg font-bold text-amber-300">
+            <p className="font-display text-lg font-bold text-[#FF8533]">
               {t.footer.brandFull}
             </p>
-            <p className="text-xs sm:text-sm text-emerald-100 mt-1">
+            <p className="text-xs sm:text-sm text-stone-300 mt-1">
               {t.footer.subtitle}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-5 text-sm font-semibold text-emerald-50">
+          <div className="flex flex-wrap items-center gap-5 text-sm font-semibold text-stone-200">
             <button
               type="button"
               onClick={() => jumpToSection('yonalishlar')}
-              className="hover:text-amber-300"
+              className="hover:text-[#FF8533]"
             >
               {t.nav.directions}
             </button>
             <button
               type="button"
               onClick={openStoreWindow}
-              className="hover:text-amber-300"
+              className="hover:text-[#FF8533]"
             >
               {t.nav.store}
             </button>
             <button
               type="button"
               onClick={() => jumpToMapTab('taxis')}
-              className="hover:text-amber-300"
+              className="hover:text-[#FF8533]"
             >
               {t.nav.taxis}
             </button>
             <button
               type="button"
               onClick={() => jumpToMapTab('hotels')}
-              className="hover:text-amber-300"
+              className="hover:text-[#FF8533]"
             >
               {t.nav.hotels}
             </button>
             <button
               type="button"
               onClick={() => jumpToSection('yangiliklar')}
-              className="hover:text-amber-300"
+              className="hover:text-[#FF8533]"
             >
               {t.nav.news}
             </button>
@@ -752,7 +752,7 @@ export default function App() {
 
       {/* Quick Cart Feedback Toast */}
       {addedToast && (
-        <div className="fixed bottom-5 right-5 z-40 bg-emerald-900 text-white px-5 py-3.5 rounded-xl shadow-lg border border-emerald-700 flex items-center gap-3 text-sm">
+        <div className="fixed bottom-5 right-5 z-40 bg-[#1E1B18] text-white px-5 py-3.5 rounded-xl shadow-lg border border-orange-500/40 flex items-center gap-3 text-sm">
           <span>
             <span className="font-bold">{addedToast}</span> {t.store.addedToastSuffix}
           </span>
